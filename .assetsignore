@@ -1,0 +1,7 @@
+# Jangan ikut diunggah sebagai asset website
+.git
+.wrangler
+.gitignore
+.assetsignore
+wrangler.toml
+README-DEPLOY.md

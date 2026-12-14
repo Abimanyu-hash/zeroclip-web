@@ -31,19 +31,62 @@ Kalau `index.html` diklik dua kali (file://), halaman tetap tampil, tetapi carou
 contoh tidak bisa memuat `api/contoh.json` karena browser memblokir fetch dari file
 lokal. Untuk hasil penuh, pakai server HTTP di atas.
 
-## Hosting ke Cloudflare Pages
+## Hosting ke Cloudflare
 
-1. Buka Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** →
-   **Upload assets**.
-2. Upload **isi** folder `D:\zeroclipweb` (bukan folder induknya).
-3. Tidak perlu build command, tidak perlu framework. Output directory = `.`.
-4. Setelah deploy, buka domain `*.pages.dev` yang diberikan.
+Ada dua jalur yang sama-sama bisa dipakai. Isi folder ini statis, jadi tidak ada
+build step di keduanya. Repo ini sudah disiapkan untuk keduanya (ada `wrangler.toml`
+**dan** tidak butuh framework).
 
-Tidak perlu `_worker.js` dan tidak perlu `_routes.json`; semua file di sini statis.
-Jangan menyalin `_worker.js` dari repo aplikasi ke folder ini.
+### Opsi A — Cloudflare Pages (paling sederhana)
 
-Batas Cloudflare Pages: **25 MiB per file**. Semua file di folder ini di bawah batas
-tersebut (video terbesar ±18 MB), jadi aman di-upload.
+1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** →
+   **Connect to Git** → pilih repo `zeroclip-web`, branch `master`.
+2. Framework preset: **None**, build command: **kosong**, output directory: **`/`**.
+3. **Save and Deploy** → dapat domain `*.pages.dev`.
+
+Alternatif tanpa Git: **Pages** → **Upload assets** → upload **isi** folder
+`D:\zeroclipweb` (bukan folder induknya).
+
+Batas Pages: **25 MiB per file**. Semua file di sini di bawah batas itu (video
+terbesar ±18 MB), jadi aman.
+
+### Opsi B — Workers dengan static assets (alur "Create a Worker")
+
+Alur ini butuh `wrangler.toml`, dan file itu **sudah ada** di repo:
+
+```toml
+name = "zeroclip-web"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./"
+```
+
+Artinya Worker ini tidak punya script; isinya hanya file statis. Langkah di
+dashboard:
+
+1. **Workers & Pages** → **Create** → **Connect to Git** → pilih `zeroclip-web`,
+   branch `master`.
+2. **Build command**: kosongkan.
+3. **Deploy command**: `npx wrangler deploy`.
+4. **Deploy** → dapat domain `*.workers.dev` (bisa diganti custom domain).
+
+Catatan Opsi B:
+
+- Tanpa `wrangler.toml`, alur Workers akan gagal dengan pesan
+  "Missing entry-point to Worker script or to assets directory". Itu sebabnya file
+  tersebut ada di repo.
+- `package.json` hanya berisi `wrangler` sebagai devDependency dan script
+  `deploy`/`dev`; tidak ada kode aplikasi di sini.
+- `.assetsignore` mencegah `.git/`, `wrangler.toml`, `README-DEPLOY.md`, dan
+  `.assetsignore` ikut ter-publish sebagai file website.
+- Sudah diuji lokal dengan `npx wrangler dev`: `/` → 200 (index.html),
+  `/api/contoh.json` → 200, `/assets/hero-bg.png` → 200,
+  `/preview/gaming-split.mp4` → 200, sedangkan `/.git/config` dan
+  `/README-DEPLOY.md` → 404.
+
+Jalur mana pun: **jangan** menaruh `_worker.js` atau `_routes.json` di folder ini.
+Semua file di sini statis.
 
 ## Installer: sudah aktif di GitHub Releases
 

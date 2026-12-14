@@ -1,0 +1,10 @@
+# ZeroClip website — Worker berisi static assets saja (tanpa script Worker).
+# Dipakai kalau deploy lewat alur "Workers" (Create -> Connect to Git).
+# Tidak ada build step: file di repo di-serve apa adanya.
+
+name = "zeroclip-web"
+compatibility_date = "2026-01-01"
+
+[assets]
+# "." = seluruh isi repo (index.html, assets/, preview/, api/)
+directory = "./"

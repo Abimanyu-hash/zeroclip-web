@@ -1,0 +1,13 @@
+{
+  "name": "zeroclip-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website marketing ZeroClip (statis, satu file HTML)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
