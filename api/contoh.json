@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "name": "podcast-2-orang.mp4",
+      "size": 7202780,
+      "mtime": 1795107014350,
+      "dir": "preview"
+    },
+    {
+      "name": "gaming-split.mp4",
+      "size": 18096678,
+      "mtime": 1795163817178,
+      "dir": "preview"
+    },
+    {
+      "name": "gaming-facecam.mp4",
+      "size": 6327244,
+      "mtime": 1795156818253,
+      "dir": "preview"
+    },
+    {
+      "name": "blur-background.mp4",
+      "size": 8740377,
+      "mtime": 1795154104189,
+      "dir": "preview"
+    },
+    {
+      "name": "contoh-klip-1.mp4",
+      "size": 6996132,
+      "mtime": 1795069213747,
+      "dir": "preview"
+    },
+    {
+      "name": "contoh-klip-2.mp4",
+      "size": 4792646,
+      "mtime": 1795236144943,
+      "dir": "preview"
+    }
+  ],
+  "dir": "contoh"
+}
