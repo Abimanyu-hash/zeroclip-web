@@ -78,8 +78,12 @@ Catatan Opsi B:
   tersebut ada di repo.
 - `package.json` hanya berisi `wrangler` sebagai devDependency dan script
   `deploy`/`dev`; tidak ada kode aplikasi di sini.
-- `.assetsignore` mencegah `.git/`, `wrangler.toml`, `README-DEPLOY.md`, dan
-  `.assetsignore` ikut ter-publish sebagai file website.
+- `.assetsignore` mencegah `.git/`, `node_modules/`, `wrangler.toml`,
+  `package.json`, `README-DEPLOY.md`, dan `.assetsignore` ikut ter-publish sebagai
+  file website. **Penting:** wrangler tidak membaca `.gitignore`, jadi folder
+  `node_modules` (dibuat otomatis oleh `bun install`/`npm install` di build
+  Cloudflare) wajib ada di `.assetsignore`. Kalau tidak, deploy gagal dengan
+  `Asset too large` karena `node_modules/workerd/bin/workerd` ±152 MiB.
 - Sudah diuji lokal dengan `npx wrangler dev`: `/` → 200 (index.html),
   `/api/contoh.json` → 200, `/assets/hero-bg.png` → 200,
   `/preview/gaming-split.mp4` → 200, sedangkan `/.git/config` dan

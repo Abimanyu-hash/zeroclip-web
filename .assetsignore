@@ -1,7 +1,14 @@
-# Jangan ikut diunggah sebagai asset website
+# Jangan ikut diunggah sebagai asset website.
+# Catatan: wrangler TIDAK membaca .gitignore; hanya file ini.
 .git
 .wrangler
+node_modules
 .gitignore
 .assetsignore
 wrangler.toml
+package.json
+bun.lock
+bun.lockb
+package-lock.json
+yarn.lock
 README-DEPLOY.md
