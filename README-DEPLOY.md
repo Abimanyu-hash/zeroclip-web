@@ -92,6 +92,26 @@ Catatan Opsi B:
 Jalur mana pun: **jangan** menaruh `_worker.js` atau `_routes.json` di folder ini.
 Semua file di sini statis.
 
+## Checkout lisensi (API Worker terpisah)
+
+Form "Beli lisensi" di bagian `#harga` memanggil `POST /api/checkout` ke Worker
+lisensi (`D:\zeroclip\zeroclip\license-server`), bukan ke situs statis ini.
+
+- URL API diatur di skrip checkout dalam `index.html`:
+  `var LICENSE_API = (window.ZC_LICENSE_API || 'https://zeroclip-license.workers.dev')...`
+  Ganti `https://zeroclip-license.workers.dev` dengan URL Worker lisensi hasil
+  `wrangler deploy`, atau set `window.ZC_LICENSE_API` sebelum skrip itu berjalan.
+- Tambahkan origin website ini ke `ALLOWED_ORIGINS` di
+  `license-server/wrangler.toml` (dipisahkan koma), misalnya
+  `https://<nama>.workers.dev,https://<domain-kamu>`.
+- Mode pembayaran diatur di Worker (`PAYMENT_PROVIDER` = `manual` | `tripay` |
+  `mayar`). Untuk mode manual, isi `MANUAL_PAYMENT_INFO` di secret Worker agar
+  instruksi transfer tampil di website.
+- Saat `manual`, website menampilkan Order ID beserta instruksi; pembeli lalu
+  mengaktifkan akun di aplikasi ZeroClip memakai email + Order ID + password.
+  Untuk Tripay/Mayar, respons berisi `payment_url` dan website menampilkan tombol
+  "Buka halaman pembayaran".
+
 ## Installer: sudah aktif di GitHub Releases
 
 Dua tombol unduh di `index.html` mengarah ke:
